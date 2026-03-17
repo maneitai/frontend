@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PM — Settings</title>
+  <meta name="description" content="Contained support surface for operating defaults, privacy, export settings, and model behavior." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%23111827%27/%3E%3Cpath%20d%3D%27M16%2044V20h10l8%2014%208-14h10v24h-8V32l-7%2012h-6l-7-12v12z%27%20fill%3D%27%23d1d5db%27/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="page.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div class="brand"><div class="brand-mark">PM</div><div class="header-copy"><div class="eyebrow">PM</div><h1>Settings</h1><p>Contained support surface for operating defaults, privacy, export settings, and model behavior.</p></div></div>
+      <nav class="global-nav" aria-label="Primary">
+  <a class="nav-link" href="/">Home</a>
+  <a class="nav-link" href="/projects/">Projects</a>
+  <a class="nav-link" href="/pipelines/">Pipelines</a>
+  <a class="nav-link" href="/agent-factory/">Agent Factory</a>
+  <a class="nav-link" href="/appcreator/">AppCreator</a>
+  <a class="nav-link" href="/portalcreator/">PortalCreator</a>
+  <a class="nav-link" href="/research-core/">Research Core</a>
+  <a class="nav-link" href="/lorecore/">LoreCore</a>
+  <a class="nav-link" href="/game-designer/">Game Designer</a>
+  <a class="nav-link" href="/state/">State</a>
+  <a class="nav-link nav-link--active" href="/settings/">Settings</a>
+</nav>
+      <div class="header-actions"><span class="chip">Support surface</span><span class="chip">Defaults</span><span class="chip">Design contract</span></div>
+    </header>
+
+    <section class="scope-strip">
+      <article class="scope-card"><div class="eyebrow">Purpose</div><h2>System support and defaults</h2><p class="muted">Settings houses model routing, environment mode, privacy, export defaults, and interface preferences without crowding the primary work surfaces.</p></article>
+      <article class="scope-card"><div class="eyebrow">Owns</div><ul><li>environment preferences</li><li>model defaults</li><li>privacy and export settings</li><li>UI density options</li><li>notification defaults</li></ul></article>
+      <article class="scope-card"><div class="eyebrow">Does not own</div><ul><li>active chat sessions</li><li>project production records</li><li>live workflow design</li></ul></article>
+    </section>
+
+    <section class="page-grid page-grid--state">
+      <aside class="panel panel-left">
+        <div class="panel-header"><div><div class="eyebrow">Left rail</div><h2>Setting groups</h2></div><span class="status-chip status-chip--warn">Support surface</span></div>
+        <div class="stack" id="settingGroupList"></div>
+      </aside>
+
+      <main class="panel panel-center">
+        <div class="panel-header"><div><div class="eyebrow">Center surface</div><h2>Settings editor</h2><p>Freeze the design contract and operating defaults here, then keep the main workflow pages clean.</p></div><div class="button-row"><button class="button" id="resetDefaultsBtn" type="button">Reset defaults</button><button class="button button--primary" id="saveSettingsBtn" type="button">Save settings</button></div></div>
+        <div class="stack">
+          <article class="card"><div class="eyebrow">Environment</div><div class="field-grid block-gap"><label class="inline-field"><span class="soft">Environment mode</span><select class="select"><option>local</option><option selected>staging</option><option>production</option></select></label><label class="inline-field"><span class="soft">Focus density</span><select class="select"><option>calm</option><option selected>compact</option><option>detailed</option></select></label></div></article>
+          <article class="card"><div class="eyebrow">Models</div><div class="field-grid block-gap"><label class="inline-field"><span class="soft">Default Home mode</span><select class="select"><option>single</option><option>parallel</option><option selected>discussion</option></select></label><label class="inline-field"><span class="soft">Default models</span><input class="input" value="GPT-5.4 Pro, o4-mini, Claude 3.7 Sonnet" /></label></div></article>
+          <article class="card"><div class="eyebrow">Export</div><div class="field-grid block-gap"><label class="inline-field"><span class="soft">Default export portal</span><select class="select"><option selected>Projects</option><option>PortalCreator</option><option>AppCreator</option><option>LoreCore</option></select></label><label class="inline-field"><span class="soft">Auto-pin exports</span><select class="select"><option selected>true</option><option>false</option></select></label></div></article>
+          <article class="card"><div class="eyebrow">Privacy and notifications</div><div class="field-grid block-gap"><label class="inline-field"><span class="soft">Privacy mode</span><select class="select"><option selected>local-first</option><option>cloud-assisted</option></select></label><label class="inline-field"><span class="soft">Notifications</span><select class="select"><option>digest</option><option selected>quiet</option><option>realtime</option></select></label></div></article>
+        </div>
+      </main>
+
+      <aside class="panel panel-right">
+        <div class="panel-header"><div><div class="eyebrow">Right rail</div><h2>Profile preview</h2></div><span class="status-chip status-chip--good">Contained</span></div>
+        <div class="stack">
+          <article class="card"><div class="eyebrow">Current profile</div><h3>Private operational workspace</h3><p class="muted">These settings should support calm, precise, explanatory, center-first work.</p></article>
+          <article class="card"><div class="eyebrow">Saved values</div><div id="savedValueList" class="timeline block-gap"></div></article>
+          <article class="card"><div class="eyebrow">Design contract reminder</div><p class="muted">Pages can keep their own CSS and JS, but should use the same local token names and structural patterns.</p></article>
+        </div>
+      </aside>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="page.js"></script>
+</body>
+</html>

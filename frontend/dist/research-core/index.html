@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PM — Research Core</title>
+  <meta name="description" content="Deep research portal for corpus building, synthesis, evidence chains, and model learning/training control." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%23111827%27/%3E%3Cpath%20d%3D%27M16%2044V20h10l8%2014%208-14h10v24h-8V32l-7%2012h-6l-7-12v12z%27%20fill%3D%27%23d1d5db%27/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="page.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div class="brand"><div class="brand-mark">PM</div><div class="header-copy"><div class="eyebrow">PM</div><h1>Research Core</h1><p>Deep research portal for source capture, dossier building, evidence chains, synthesis, and model learning/training control.</p></div></div>
+      <nav class="global-nav" aria-label="Primary">
+  <a class="nav-link" href="/">Home</a>
+  <a class="nav-link" href="/projects/">Projects</a>
+  <a class="nav-link" href="/pipelines/">Pipelines</a>
+  <a class="nav-link" href="/agent-factory/">Agent Factory</a>
+  <a class="nav-link" href="/appcreator/">AppCreator</a>
+  <a class="nav-link" href="/portalcreator/">PortalCreator</a>
+  <a class="nav-link nav-link--active" href="/research-core/">Research Core</a>
+  <a class="nav-link" href="/lorecore/">LoreCore</a>
+  <a class="nav-link" href="/game-designer/">Game Designer</a>
+  <a class="nav-link" href="/state/">State</a>
+  <a class="nav-link" href="/settings/">Settings</a>
+</nav>
+      <div class="header-actions"><span class="chip">Deep research</span><span class="chip">Cross-portal value</span><span class="chip">Training control</span></div>
+    </header>
+    <section class="page-grid page-grid--state">
+      <aside class="panel panel-left">
+        <div class="panel-header"><div><div class="eyebrow">Library</div><h2>Research assets</h2></div></div>
+        <div id="sourceCollectionList" class="stack"></div>
+      </aside>
+      <main class="panel panel-center">
+        <div class="panel-header"><div><div class="eyebrow">Center surface</div><h2>Dossiers, synthesis, and evidence</h2></div><div class="button-row"><button class="button" id="newDossierBtn" type="button">New dossier</button><button class="button button--primary" id="runSynthesisBtn" type="button">Run synthesis</button></div></div>
+        <div class="stack">
+          <article class="card"><div class="eyebrow">Purpose</div><h3>Research for all portals</h3><p class="muted">Research Core collects sources, notes, extracts, syntheses, and evidence chains that Home, Projects, Pipelines, PortalCreator, AppCreator, LoreCore, and Game Designer can reuse.</p></article>
+          <article class="card"><div class="eyebrow">Owns</div><div class="tag-row"><span class="chip">research chat</span><span class="chip">source library</span><span class="chip">notes</span><span class="chip">extracts</span><span class="chip">synthesis</span><span class="chip">dossiers</span><span class="chip">evidence chains</span><span class="chip">dataset building</span></div></article>
+          <article class="card"><div class="eyebrow">Does not own</div><p class="muted">Final portal/app implementation, final lore archive, and final game-system ownership stay in their own domain portals.</p></article>
+          <article class="card"><div class="eyebrow">Research workspace</div><div id="dossierGrid" class="stack stack--sm"></div></article>
+        </div>
+      </main>
+      <aside class="panel panel-right">
+        <div class="panel-header"><div><div class="eyebrow">Runtime</div><h2>Learning and training</h2></div></div>
+        <div class="stack">
+          <article class="card"><div class="eyebrow">Model learning control</div><div id="trainingModeList" class="stack stack--sm"></div></article>
+          <article class="card"><div class="eyebrow">Feeds into</div><div id="portalFeedList" class="stack stack--sm"></div></article>
+          <article class="card"><div class="eyebrow">Status</div><div id="researchStatusList" class="stack stack--sm"></div></article>
+        </div>
+      </aside>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="page.js"></script>
+</body>
+</html>

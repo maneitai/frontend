@@ -1,0 +1,27 @@
+{
+  "source": "/mnt/data/pm_frontend_fullrepo_portal_git_20260317/site",
+  "manifest": {
+    "appcreator/page.css": "appcreator/page.649f4f5efe.css",
+    "appcreator/page.js": "appcreator/page.53a7cf445d.js",
+    "/home/page.css": "/home/page.2fdc0cde47.css",
+    "/home/page.js": "/home/page.48dd46dbfd.js",
+    "lorecore/page.css": "lorecore/page.984ced6225.css",
+    "lorecore/page.js": "lorecore/page.ef5078c5e1.js",
+    "pipelines/page.css": "pipelines/page.01eb9369af.css",
+    "pipelines/page.js": "pipelines/page.090b242521.js",
+    "portalcreator/page.css": "portalcreator/page.649f4f5efe.css",
+    "portalcreator/page.js": "portalcreator/page.cb6308c53f.js",
+    "projects/page.css": "projects/page.6a67cd69db.css",
+    "projects/page.js": "projects/page.e10c9246e1.js",
+    "state/page.css": "state/page.f388baa7e7.css",
+    "state/page.js": "state/page.858153ee9f.js",
+    "agent-factory/page.css": "agent-factory/page.b4e8e568c2.css",
+    "agent-factory/page.js": "agent-factory/page.9a31396b83.js",
+    "settings/page.css": "settings/page.b4e8e568c2.css",
+    "settings/page.js": "settings/page.c9ba62de28.js",
+    "research-core/page.css": "research-core/page.b4e8e568c2.css",
+    "research-core/page.js": "research-core/page.a449b19d5a.js",
+    "game-designer/page.css": "game-designer/page.b4e8e568c2.css",
+    "game-designer/page.js": "game-designer/page.4de67de856.js"
+  }
+}

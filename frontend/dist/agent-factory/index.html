@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PM — Agent Factory</title>
+  <meta name="description" content="Advanced workforce design surface for reusable agent types, capability packs, mock agents, and team compositions." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%23111827%27/%3E%3Cpath%20d%3D%27M16%2044V20h10l8%2014%208-14h10v24h-8V32l-7%2012h-6l-7-12v12z%27%20fill%3D%27%23d1d5db%27/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="page.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div class="brand"><div class="brand-mark">PM</div><div class="header-copy"><div class="eyebrow">PM</div><h1>Agent Factory</h1><p>Advanced workforce design surface for reusable agent types, capability packs, mock agents, and team compositions.</p></div></div>
+      <nav class="global-nav" aria-label="Primary">
+  <a class="nav-link" href="/">Home</a>
+  <a class="nav-link" href="/projects/">Projects</a>
+  <a class="nav-link" href="/pipelines/">Pipelines</a>
+  <a class="nav-link nav-link--active" href="/agent-factory/">Agent Factory</a>
+  <a class="nav-link" href="/appcreator/">AppCreator</a>
+  <a class="nav-link" href="/portalcreator/">PortalCreator</a>
+  <a class="nav-link" href="/research-core/">Research Core</a>
+  <a class="nav-link" href="/lorecore/">LoreCore</a>
+  <a class="nav-link" href="/game-designer/">Game Designer</a>
+  <a class="nav-link" href="/state/">State</a>
+  <a class="nav-link" href="/settings/">Settings</a>
+</nav>
+      <div class="header-actions"><span class="chip">Workforce design</span><span class="chip">Mock agents</span><span class="chip">Reusable teams</span></div>
+    </header>
+
+    <section class="scope-strip">
+      <article class="scope-card"><div class="eyebrow">Purpose</div><h2>Workforce and capability design</h2><p class="muted">Agent Factory defines reusable agent types, mock agents, teams, permissions, memory scope, and verifier roles.</p></article>
+      <article class="scope-card"><div class="eyebrow">Owns</div><ul><li>agent templates</li><li>roles and capability packs</li><li>memory scopes</li><li>permissions/tools</li><li>verifier types</li><li>mock agents and team compositions</li></ul></article>
+      <article class="scope-card"><div class="eyebrow">Does not own</div><ul><li>workflow stage logic</li><li>canonical project records</li><li>portal-specific execution state</li></ul></article>
+    </section>
+
+    <section class="page-grid page-grid--state">
+      <aside class="panel panel-left">
+        <div class="panel-header"><div><div class="eyebrow">Left rail</div><h2>Categories and saved mocks</h2></div><span class="status-chip status-chip--good">Workforce layer</span></div>
+        <div class="stack">
+          <label class="inline-field"><span class="soft">Role group</span><select class="select" id="roleGroupFilter"><option>All roles</option><option>Planner</option><option>Architect</option><option>Synthesizer</option><option>Mock</option><option>Verifier</option></select></label>
+          <article class="card"><div class="eyebrow">Critical rule</div><p class="muted">Do not merge Agent Factory and Pipelines. Pipelines define workflow logic. Agent Factory defines workforce and capability logic.</p></article>
+          <article class="card"><div class="eyebrow">Saved mock agents</div><div id="savedMockList" class="timeline block-gap"></div></article>
+          <article class="card"><div class="eyebrow">Role groups</div><div id="roleGroupList" class="tag-row block-gap"></div></article>
+        </div>
+      </aside>
+
+      <main class="panel panel-center">
+        <div class="panel-header"><div><div class="eyebrow">Center surface</div><h2>Agent cards and team design</h2><p>Mock agents are first-class so the system can be explained, tested, and visually planned before every backend path exists.</p></div><div class="button-row"><button class="button" id="createMockAgentBtn" type="button">Create mock agent</button><button class="button button--primary" id="composeTeamBtn" type="button">Compose team</button></div></div>
+        <section class="two-col">
+          <article class="card"><div class="eyebrow">Team composition</div><div id="teamComposition" class="timeline block-gap"></div></article>
+          <article class="card"><div class="eyebrow">Reusable agent group</div><h3>TEAM-PUBLIC-01</h3><p class="muted">Planning, architecture, build, verifier, and research roles bundled for portal-scale production work.</p><div id="agentCardGrid" class="stack stack--sm block-gap"></div></article>
+        </section>
+      </main>
+
+      <aside class="panel panel-right">
+        <div class="panel-header"><div><div class="eyebrow">Right rail</div><h2>Inspector, preview, test harness</h2></div><span class="status-chip status-chip--warn">Select agent</span></div>
+        <div class="stack">
+          <article class="card"><div class="eyebrow">Select an agent</div><p class="muted">Inspect tools, memory scope, permissions, and compatible pipeline stages.</p><div id="agentInspector" class="timeline block-gap"></div></article>
+          <article class="card"><div class="eyebrow">Pipeline fit</div><div id="pipelineFitList" class="timeline block-gap"></div></article>
+        </div>
+      </aside>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="page.js"></script>
+</body>
+</html>

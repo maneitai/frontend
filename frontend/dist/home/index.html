@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PM — Home</title>
+  <meta name="description" content="Operator hub for multi-model reasoning, structured discussion, export, and execution handoff." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%0A%20%20%20%20%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%23111827%27/%3E%0A%20%20%20%20%3Cpath%20d%3D%27M16%2044V20h10l8%2014%208-14h10v24h-8V32l-7%2012h-6l-7-12v12z%27%20fill%3D%27%23d1d5db%27/%3E%0A%20%20%20%20%3C/svg%3E" />
+  <link rel="stylesheet" href="/home/page.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header page-header--compact">
+      <div class="brand">
+        <div class="brand-mark">PM</div>
+        <div class="header-copy">
+          <div class="eyebrow">PM</div>
+          <h1>Home</h1>
+          <p>Heavy operator workspace for chat, comparison, structure, and export. History first, strong center chat, compact runtime rail.</p>
+        </div>
+      </div>
+
+      <nav class="global-nav" aria-label="Primary">
+  <a class="nav-link nav-link--active" href="/">Home</a>
+  <a class="nav-link" href="/projects/">Projects</a>
+  <a class="nav-link" href="/pipelines/">Pipelines</a>
+  <a class="nav-link" href="/agent-factory/">Agent Factory</a>
+  <a class="nav-link" href="/appcreator/">AppCreator</a>
+  <a class="nav-link" href="/portalcreator/">PortalCreator</a>
+  <a class="nav-link" href="/research-core/">Research Core</a>
+  <a class="nav-link" href="/lorecore/">LoreCore</a>
+  <a class="nav-link" href="/game-designer/">Game Designer</a>
+  <a class="nav-link" href="/state/">State</a>
+  <a class="nav-link" href="/settings/">Settings</a>
+</nav>
+
+      <div class="header-actions">
+        <span class="chip">History first</span>
+        <span class="chip">3 lanes</span>
+        <span class="chip">Work surface</span>
+      </div>
+    </header>
+
+    <section class="page-grid page-grid--home">
+      <aside class="panel history-panel">
+        <div class="panel-top">
+          <div>
+            <div class="eyebrow">Left lane</div>
+            <h2>Chats</h2>
+            <p>Open, resume, and branch work without losing context.</p>
+          </div>
+          <div class="button-row button-row--compact">
+            <button class="button button--ghost" id="newThreadBtn" type="button">New</button>
+            <button class="button" id="branchThreadBtn" type="button">Branch</button>
+          </div>
+        </div>
+
+        <label class="inline-field search-wrap">
+          <span class="soft">Search history</span>
+          <input class="search" id="threadSearch" placeholder="Search title, summary, excerpt, or id..." />
+        </label>
+
+        <section class="history-block">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Pinned chats</div>
+              <h3>Keep close</h3>
+            </div>
+            <span class="count-pill" id="pinnedCount">0</span>
+          </div>
+          <div id="pinnedThreadList" class="thread-list"></div>
+        </section>
+
+        <section class="history-block history-block--grow">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">History</div>
+              <h3>Continue earlier work</h3>
+            </div>
+            <span class="count-pill" id="recentCount">0</span>
+          </div>
+          <div id="recentThreadList" class="thread-list thread-list--grow"></div>
+        </section>
+      </aside>
+
+      <main class="panel chat-panel">
+        <div class="chat-topbar">
+          <div>
+            <div class="eyebrow">Middle lane</div>
+            <h2 id="sessionTitle">Conversation workspace</h2>
+            <p id="sessionSubtitle">Home is the operator surface for thought, discussion, structure, and export.</p>
+          </div>
+          <div class="button-row">
+            <button class="button" id="clearChatBtn" type="button">Reload</button>
+            <button class="button button--ghost" id="seedPromptBtn" type="button">Seed</button>
+          </div>
+        </div>
+
+        <section id="chatStream" class="chat-stream" aria-live="polite"></section>
+
+        <section class="composer-shell">
+          <div class="composer-meta-grid">
+            <label class="inline-field">
+              <span class="soft">Project title</span>
+              <input class="input" id="projectTitle" value="PM architecture overhaul" />
+            </label>
+            <label class="inline-field">
+              <span class="soft">Quick capture</span>
+              <input class="input" id="quickCapture" placeholder="Capture an instruction, revision, or next move..." />
+            </label>
+          </div>
+
+          <label class="inline-field">
+            <span class="soft">Message</span>
+            <textarea class="textarea composer-textarea" id="promptInput" placeholder="Capture -> discuss -> structure -> export -> produce -> revise"></textarea>
+          </label>
+
+          <div class="composer-actions">
+            <div class="composer-hint">Enter sends · Shift+Enter adds a new line</div>
+            <div class="button-row">
+              <button class="button" id="exportProjectBtn" type="button">Export</button>
+              <button class="button button--primary" id="sendPromptBtn" type="button">Send</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="panel control-panel">
+        <div class="panel-top">
+          <div>
+            <div class="eyebrow">Right lane</div>
+            <h2>Models, export, runtime</h2>
+            <p>Important state stays visible here, but compact and organized.</p>
+          </div>
+          <span class="status-chip status-chip--warn" id="modeLabel">Discussion mode</span>
+        </div>
+
+        <div class="control-stack">
+          <details class="dock-card" open>
+            <summary><div><div class="eyebrow">Work setup</div><strong>Mode + participants</strong></div></summary>
+            <div class="dock-body stack stack--sm">
+              <div id="modeOptions" class="stack stack--sm">
+                <label class="list-item list-item--active option-card">
+                  <input type="radio" name="mode" value="single" />
+                  <div>
+                    <strong>Single model</strong>
+                    <p class="muted">One selected model responds directly.</p>
+                  </div>
+                </label>
+                <label class="list-item option-card">
+                  <input type="radio" name="mode" value="parallel" />
+                  <div>
+                    <strong>Parallel replies</strong>
+                    <p class="muted">Each selected model answers the same prompt.</p>
+                  </div>
+                </label>
+                <label class="list-item option-card">
+                  <input type="radio" name="mode" value="discussion" checked />
+                  <div>
+                    <strong>Model discussion</strong>
+                    <p class="muted">A lead lane answers while support models critique or extend.</p>
+                  </div>
+                </label>
+              </div>
+
+              <article class="subcard">
+                <div class="eyebrow">Selected models</div>
+                <div id="modelOptions" class="tag-row block-gap"></div>
+              </article>
+
+              <article class="subcard">
+                <div class="eyebrow">Resolved panel</div>
+                <div id="selectedPanelList" class="stack stack--sm block-gap"></div>
+              </article>
+            </div>
+          </details>
+
+          <details class="dock-card" open>
+            <summary><div><div class="eyebrow">Export</div><strong>Send to Projects / portals</strong></div></summary>
+            <div class="dock-body stack stack--sm">
+              <div class="field-grid">
+                <label class="inline-field">
+                  <span class="soft">Project class</span>
+                  <select class="select" id="projectType">
+                    <option>Portal</option>
+                    <option>App</option>
+                    <option>Pipeline</option>
+                    <option>Agent</option>
+                    <option>Research</option>
+                    <option>Lore</option>
+                    <option>Game</option>
+                    <option>System</option>
+                  </select>
+                </label>
+                <label class="inline-field">
+                  <span class="soft">Target portal</span>
+                  <select class="select" id="projectPortal">
+                    <option>PortalCreator</option>
+                    <option>AppCreator</option>
+                    <option>Pipelines</option>
+                    <option>Agent Factory</option>
+                    <option>Research Core</option>
+                    <option>LoreCore</option>
+                    <option>Game Designer</option>
+                    <option>Projects</option>
+                    <option>State</option>
+                  </select>
+                </label>
+              </div>
+
+              <article class="subcard">
+                <div class="eyebrow">Recent exports</div>
+                <div id="exportList" class="stack stack--sm block-gap"></div>
+              </article>
+            </div>
+          </details>
+
+          <details class="dock-card" open>
+            <summary><div><div class="eyebrow">Runtime</div><strong>Live lanes + pool</strong></div></summary>
+            <div class="dock-body stack stack--sm">
+              <div class="button-row button-row--compact">
+                <button class="button" id="syncPoolBtn" type="button">Sync pool</button>
+                <button class="button button--ghost" id="releaseLanesBtn" type="button">Release lanes</button>
+              </div>
+
+              <article class="subcard">
+                <div class="eyebrow">Active lanes</div>
+                <div id="activeLaneList" class="stack stack--sm block-gap"></div>
+              </article>
+
+              <article class="subcard">
+                <div class="eyebrow">Pool status</div>
+                <div class="metric-grid block-gap">
+                  <div class="key-value"><strong>control mode</strong><span id="poolControlMode">observe</span></div>
+                  <div class="key-value"><strong>loaded</strong><span id="poolLoadedCount">0</span></div>
+                  <div class="key-value"><strong>starting</strong><span id="poolStartingCount">0</span></div>
+                  <div class="key-value"><strong>failed</strong><span id="poolFailedCount">0</span></div>
+                  <div class="key-value"><strong>catalog</strong><span id="poolCatalogCount">0</span></div>
+                  <div class="key-value"><strong>on disk</strong><span id="poolCatalogDiskCount">0</span></div>
+                </div>
+              </article>
+            </div>
+          </details>
+
+          <details class="dock-card">
+            <summary><div><div class="eyebrow">Catalog</div><strong>Add or prepare models</strong></div></summary>
+            <div class="dock-body"><div id="modelCatalogList" class="stack stack--sm catalog-list"></div></div>
+          </details>
+
+          <details class="dock-card">
+            <summary><div><div class="eyebrow">Session + contract</div><strong>Context and boundaries</strong></div></summary>
+            <div class="dock-body stack stack--sm">
+              <article class="subcard">
+                <div class="eyebrow">Session state</div>
+                <div class="stack stack--sm block-gap">
+                  <div class="key-value"><strong>chat id</strong><span id="sessionChatId">chat-home-91</span></div>
+                  <div class="key-value"><strong>linked task</strong><span id="sessionTask">Export architecture draft</span></div>
+                  <div class="progress"><span id="sessionProgress" style="width:44%;"></span></div>
+                </div>
+              </article>
+
+              <article class="subcard">
+                <div class="eyebrow">Surface contract</div>
+                <div class="surface-contract block-gap">
+                  <section>
+                    <strong>Purpose</strong>
+                    <p class="muted">Operator hub for thought, discussion, structure, model choice, and export handoff.</p>
+                  </section>
+                  <section>
+                    <strong>Owns</strong>
+                    <ul>
+                      <li>chat sessions</li>
+                      <li>model selection</li>
+                      <li>chat mode selection</li>
+                      <li>project drafting</li>
+                      <li>export to projects</li>
+                      <li>quick classification for downstream surfaces</li>
+                    </ul>
+                  </section>
+
+                  <section>
+                    <strong>Feeds / receives from</strong>
+                    <ul>
+                      <li>exports into Projects for downstream surfaces</li>
+                      <li>manual model selection from runtime/model pool</li>
+                      <li>chat outputs reused by PortalCreator, AppCreator, Pipelines, Research Core, LoreCore, and Game Designer</li>
+                    </ul>
+                  </section>
+                  <section>
+                    <strong>Does not own</strong>
+                    <ul>
+                      <li>final project library logic</li>
+                      <li>deep pipeline design</li>
+                      <li>deep research archive</li>
+                      <li>standalone lore or game archives</li>
+                    </ul>
+                  </section>
+                </div>
+              </article>
+            </div>
+          </details>
+        </div>
+      </aside>
+    </section>
+
+    <p class="footer-note">Built as a backend-driven local-first operating system bundle. The Home rebuild keeps the three-lane structure, prioritizes history + chat, removes the old calendar/task clutter, and keeps the right rail focused on runtime, models, and export.</p>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <script src="/home/page.js"></script>
+</body>
+</html>
